@@ -1,0 +1,10 @@
+# Keep repository text files portable across operating systems.
+* text=auto eol=lf
+
+# Treat common binary assets as binary files.
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.gif binary
+*.ico binary
+*.pdf binary

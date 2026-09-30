@@ -1,42 +1,58 @@
-# OS
+# Operating system files
 .DS_Store
 Thumbs.db
+Desktop.ini
 
-# Node
+# Node.js
 node_modules/
 dist/
 build/
 .next/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
 
-# Python
+# Python environments, caches, and build artifacts
 __pycache__/
 *.py[cod]
 *$py.class
 .venv/
 venv/
 env/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+coverage.xml
+htmlcov/
+.tox/
+.nox/
+*.egg-info/
+.eggs/
+*.egg
+pip-wheel-metadata/
 
-# Spark / Data
+# Spark and local data artifacts
 spark-warehouse/
 metastore_db/
 derby.log
 *.parquet
-*.csv
-*.json
 /data/
 
-# Environment
+# Environment files (keep the safe template in version control)
 .env
+.env.*
+!.env.example
 .env.local
 
-# IDEs
+# Editors and IDEs
 .idea/
 .vscode/
 *.swp
+*.swo
 
-# Logs
+# Logs and local service storage
 logs/
 *.log
-
-# ChromaDB local storage
 chroma_data/

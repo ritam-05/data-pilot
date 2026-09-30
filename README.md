@@ -1,74 +1,87 @@
 # DataPilot
 
-> **AI-Powered Unified Data Integration Platform**
+> AI-powered unified data integration platform.
 
-DataPilot is an open-source, distributed data engineering platform designed to automatically ingest, profile, clean, and map heterogeneous datasets into unified enterprise schemas using AI.
+DataPilot is an open-source data engineering platform for ingesting, profiling, cleaning, and mapping heterogeneous datasets into unified enterprise schemas. It uses Apache Spark for distributed processing and local AI models for semantic column mapping and anomaly detection.
 
-Think of it as a localized, open-source blend of Databricks, Microsoft Fabric, and Informatica—supercharged by local AI models.
+DataPilot runs on local infrastructure; no paid cloud AI APIs are required.
 
-## 🚀 Overview
+## Architecture
 
-Data integration is historically manual, brittle, and time-consuming. DataPilot automates the heavy lifting of ETL by utilizing **Apache Spark** for distributed data processing and **local LLM embeddings** (via sentence-transformers and ChromaDB) to perform semantic column mapping and anomaly detection. 
+- Frontend: Next.js, React, Tailwind CSS, and shadcn/ui
+- Backend: FastAPI and Python
+- Data engine: Apache Spark / PySpark
+- AI engine: `BAAI/bge-small-en-v1.5` through sentence-transformers
+- Vector store: ChromaDB
+- Metadata and auth: Supabase
 
-**Zero Cloud Lock-in:** DataPilot runs entirely on your local infrastructure. No paid OpenAI/AWS APIs are required.
+## Repository structure
 
-## 🏗 Architecture
-
-DataPilot utilizes a domain-driven monorepo architecture:
-
-- **Frontend:** Next.js, React, Tailwind CSS, shadcn/ui
-- **Backend:** FastAPI, Python
-- **Big Data Engine:** Apache Spark / PySpark
-- **AI Engine:** BAAI/bge-small-en-v1.5 via sentence-transformers
-- **Vector Store:** ChromaDB
-- **Metadata & Auth:** Supabase
-
-## 📁 Repository Structure
-
-\`\`\`
+```
 datapilot/
 ├── apps/                 # Deployable applications
-│   ├── api/              # FastAPI Backend 
-│   └── web/              # Next.js Frontend 
+│   ├── api/              # FastAPI backend
+│   └── web/              # Next.js frontend
 ├── packages/             # Domain logic and Spark pipelines
-│   ├── cleaning/         
-│   ├── embeddings/       
-│   ├── ingestion/        
-│   ├── profiling/        
-│   ├── schema_mapper/    
-│   └── shared/           
+│   ├── cleaning/
+│   ├── embeddings/
+│   ├── ingestion/
+│   ├── profiling/
+│   ├── schema_mapper/
+│   └── shared/
 └── docker-compose.yml    # Infrastructure orchestration
-\`\`\`
+```
 
-## 🛠 Quick Start
+## Quick start
 
 ### Prerequisites
+
 - Python 3.10+
 - Node.js 18+
-- Docker & Docker Compose
-- A free [Supabase](https://supabase.com) project
+- Docker with Docker Compose
+- A Supabase project (optional until Supabase-backed features are implemented)
 
 ### Installation
 
-1. **Clone the repository:**
-   \`\`\`bash
+1. Clone the repository:
+
+   ```bash
    git clone https://github.com/yourusername/datapilot.git
    cd datapilot
-   \`\`\`
+   ```
 
-2. **Verify dependencies and setup environment:**
-   \`\`\`bash
-   make setup
-   \`\`\`
+2. Create a virtual environment and install the Python dependencies:
 
-3. **Update Credentials:**
-   Open `.env` and add your Supabase URL and keys.
+   ```bash
+   python -m venv .venv
+   .venv\\Scripts\\activate  # Windows PowerShell
+   # source .venv/bin/activate  # macOS/Linux
+   python -m pip install --upgrade pip
+   python -m pip install -r requirements.txt
+   ```
 
-4. **Start Infrastructure (ChromaDB):**
-   \`\`\`bash
-   make up
-   \`\`\`
+3. Copy the environment template and enter real credentials where needed:
 
-## 📜 License
+   ```bash
+   cp .env.example .env
+   ```
 
-This project is licensed under the MIT License.
+4. Start ChromaDB:
+
+   ```bash
+   docker compose up -d
+   ```
+
+`make setup` provides the same environment-file setup on Unix-like systems.
+
+## Contributing
+
+Do not commit `.env` files, virtual environments, generated datasets, or local service storage. Run a local syntax check before opening a pull request:
+
+```bash
+python -m compileall -q apps packages test_shared.py
+```
+
+## License
+
+This project is licensed under the [MIT License](LICENSE).
