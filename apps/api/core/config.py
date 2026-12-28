@@ -1,5 +1,5 @@
+from typing import List, Optional
 from pydantic_settings import BaseSettings, SettingsConfigDict
-from typing import List
 
 class Settings(BaseSettings):
     """
@@ -9,16 +9,23 @@ class Settings(BaseSettings):
     project_name: str = "DataPilot Platform API"
     api_v1_str: str = "/api/v1"
     environment: str = "development"
-    
-    # CORS Configuration for local Next.js development
     cors_origins: List[str] = ["http://localhost:3000"]
 
-    # Tells Pydantic to look for a .env file in the root directory
+    # Supabase Metadata Store
+    supabase_url: Optional[str] = None
+    supabase_service_role_key: Optional[str] = None
+
+    # Local Vector Database (ChromaDB via Docker)
+    chroma_db_host: str = "localhost"
+    chroma_db_port: int = 8001
+
+    # Local AI Embeddings
+    embedding_model_name: str = "BAAI/bge-small-en-v1.5"
+
     model_config = SettingsConfigDict(
-        env_file=".env", 
-        env_file_encoding="utf-8", 
-        extra="ignore"
+        env_file=".env",
+        env_file_encoding="utf-8",
+        extra="ignore",
     )
 
-# Singleton settings instance
 settings = Settings()
