@@ -2,7 +2,7 @@ import logging
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 from apps.api.core.config import settings
-from apps.api.routers import health, datasets
+from apps.api.routers import cleaning, health, datasets
 
 logging.basicConfig(
     level=logging.INFO,
@@ -28,6 +28,7 @@ def create_app() -> FastAPI:
     # Register routers
     app.include_router(health.router, prefix=settings.api_v1_str)
     app.include_router(datasets.router, prefix=settings.api_v1_str)
+    app.include_router(cleaning.router, prefix="/api/v1")
 
     return app
 
